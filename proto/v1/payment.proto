@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package payment.v1;
+
+service PaymentService {
+    rpc ProcessPayment(ProcessPaymentRequest)
+        returns (ProcessPaymentResponse);
+}
+
+message ProcessPaymentRequest {
+    string payment_id = 1;
+    string order_id = 2;
+    int64 amount_cents = 3;
+    string currency = 4;
+    string idempotency_key = 5;
+}
+
+message ProcessPaymentResponse {
+    string payment_id = 1;
+    PaymentStatus status = 2;
+}
+
+enum PaymentStatus {
+    PAYMENT_STATUS_UNSPECIFIED = 0;
+    PAYMENT_STATUS_SUCCESS = 1;
+    PAYMENT_STATUS_FAILED = 2;
+}
